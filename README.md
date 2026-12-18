@@ -4,7 +4,7 @@
 
 [Условия лабораторных](https://github.com/MikameO/mai-ml-labs-2026) · [Wine Quality, UCI](https://archive.ics.uci.edu/dataset/186/wine+quality) · [Базовые модели курса](https://github.com/MikameO/mai-ml-labs-2026/blob/main/tools/baselines.py)
 
-## Результаты на тесте
+## Результаты первых двух работ на тесте
 
 | Работа | Метрика | Базовая модель | Порог зачёта | Результат |
 |---|---|---:|---:|---:|
@@ -23,13 +23,19 @@
 
 Пороги выбраны по прогнозам на отложенных фолдах обучающей выборки. Для F1 получился порог 0,32458. При стоимости ложной премиальной этикетки 1 000 ₽ и пропуска 300 ₽ выгоднее порог 0,77206. Потери на тесте при нём составили 58 800 ₽.
 
+### 3. Сегментация клиентов оптовика
+
+[Лабораторная 3](lab3/lab3.ipynb) · [Wholesale Customers, UCI](https://archive.ics.uci.edu/dataset/292/wholesale+customers)
+
+Для 440 клиентов сравниваются закупки по шести категориям. После log1p и стандартизации KMeans дал две группы по 252 и 188 клиентов, ARI с Channel равен **0,5135** при минимуме 0,30. Самая маленькая группа больше требуемых 20 клиентов. Channel используется только для внешней проверки.
+
 ## Запуск
 
-Проверено на Python 3.12. Из корня репозитория в PowerShell можно создать общее окружение для двух работ.
+Проверено на Python 3.12. Из корня репозитория в PowerShell можно создать общее окружение для всех работ.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r lab1/requirements.txt -r lab2/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r lab1/requirements.txt -r lab2/requirements.txt -r lab3/requirements.txt
 ```
 
 В VS Code с расширениями Python и Jupyter открыть нужный ноутбук, выбрать ядро из `.venv` и выполнить Restart Kernel and Run All Cells. Для отдельной работы достаточно установить зависимости из её папки. Нужен доступ к UCI, архив скачивается в первой ячейке. Графики, таблицы и ответы сохранены в ноутбуках.
