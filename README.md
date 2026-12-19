@@ -29,13 +29,19 @@
 
 Для 440 клиентов сравниваются закупки по шести категориям. После log1p и стандартизации KMeans дал две группы по 252 и 188 клиентов, ARI с Channel равен **0,5135** при минимуме 0,30. Самая маленькая группа больше требуемых 20 клиентов. Channel используется только для внешней проверки.
 
+### 4. Байесовская сеть для оценки оттока
+
+[Лабораторная 4](lab4/lab4.ipynb) · [Bank Customer Churn, Kaggle](https://www.kaggle.com/datasets/aakash50897/churn-modellingcsv)
+
+Ручная сеть обучена на 8 000 строках. На 2 000 отложенных наблюдениях balanced accuracy составила **0,68186** при базовом значении 0,5, log-loss составил 0,36187. Для сравнения проверены автоматическая структура по BIC и наивный байесовский классификатор. Данные скачиваются с Kaggle. Если загрузка недоступна, распакуйте Churn_Modelling.csv в папку lab4 до запуска.
+
 ## Запуск
 
 Проверено на Python 3.12. Из корня репозитория в PowerShell можно создать общее окружение для всех работ.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r lab1/requirements.txt -r lab2/requirements.txt -r lab3/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r lab1/requirements.txt -r lab2/requirements.txt -r lab3/requirements.txt -r lab4/requirements.txt
 ```
 
 В VS Code с расширениями Python и Jupyter открыть нужный ноутбук, выбрать ядро из `.venv` и выполнить Restart Kernel and Run All Cells. Для отдельной работы достаточно установить зависимости из её папки. Нужен доступ к UCI, архив скачивается в первой ячейке. Графики, таблицы и ответы сохранены в ноутбуках.
